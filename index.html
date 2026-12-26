@@ -176,28 +176,6 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.6);
     }
 
-    /* GEHEIME TIP-GEDICHTJES VOOR HAAR */
-    .vip-hint-box {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(124, 45, 18, 0.45));
-      border: 1.5px solid #fbbf24;
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.22);
-    }
-    .tip-poem-card {
-      background: var(--cream);
-      color: #2b0912;
-      border-left: 4px solid #b45309;
-      border-radius: 8px;
-      padding: 9px 12px;
-      margin-top: 8px;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 0.93rem;
-      line-height: 1.48;
-      white-space: pre-wrap;
-    }
-
     .board-wrapper {
       width: 100%;
       background: #14050a;
@@ -588,20 +566,6 @@
       padding: 12px;
       margin: 12px 0;
     }
-    .poem-scroll {
-      background: var(--cream);
-      color: #2b0912;
-      border: 2px solid #b45309;
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-top: 14px;
-      text-align: left;
-      white-space: pre-wrap;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 1.02rem;
-      line-height: 1.6;
-      box-shadow: inset 0 0 18px rgba(180, 83, 9, 0.16);
-    }
 
     .hidden { display: none !important; }
     .small-muted { font-size: 0.8rem; color: var(--text-muted); }
@@ -732,7 +696,7 @@
   <canvas id="confetti-canvas" class="hidden"></canvas>
 
   <div id="login-screen">
-    <div class="hero-badge">🎁 Kerstavond Surprise Editie — 7 Spelers</div>
+    <div class="hero-badge">🎄 Kerstavond Editie — 7 Spelers</div>
     <h1 id="login-title" style="margin: 6px 0; color: var(--gold-light); user-select: none;">🔍 Kerstavond Cluedo</h1>
     <p class="small-muted" style="font-size:0.95rem;">
       Op Hilverbeek 14 in Ede is een moord gepleegd!! Elk van de 7 gasten krijgt een eigen beroep, geheime kaarten en een digitaal detectiveblad. Houd jouw geheime kaarten ook echt geheim. Doorzoek de kamers van de Hilverbeek en vind uit: Wie is de moordenaar? Waar is de moord gepleegd? En waarmee is de moord gepleegd?
@@ -740,7 +704,7 @@
 
     <div class="login-box">
       <label for="player-name-input" style="font-weight:700;">Wat is jouw voornaam?</label>
-      <input id="player-name-input" type="text" placeholder="Bijv. Miriam, Joshua, Micha..." maxlength="18" />
+      <input id="player-name-input" type="text" placeholder="Bijv. Judith, Miriam, Joshua..." maxlength="18" />
       <button id="btn-join-player" class="btn-gold" style="width:100%; font-size:1.05rem;">
         📱 Meedoen als Speler
       </button>
@@ -762,7 +726,7 @@
     </div>
 
     <div style="margin-top:18px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-      <button id="btn-open-admin-login" class="btn-ghost hidden">⚙️ Spelleider / Nieuw Spel</button>
+      <button id="btn-open-admin-login" class="btn-ghost">⚙️ Spelleider / Nieuw Spel</button>
     </div>
     <div id="login-status" class="small-muted" style="margin-top:10px;"></div>
   </div>
@@ -779,7 +743,7 @@
           <button id="btn-tv-yt-fullscreen-top" class="btn-ghost" title="Volledig scherm aan/uit">⛶ Volledig scherm</button>
           <button id="btn-tv-yt-show" class="btn-gold" style="padding:8px 12px; touch-action:none;" title="Klik of sleep omlaag om terug te gaan naar YouTube">📺⬇️ Terug naar YouTube</button>
         </div>
-        <button id="btn-open-admin" class="btn-ghost hidden" title="Beheer">⚙️</button>
+        <button id="btn-open-admin" class="btn-ghost" title="Spelleider / Beheer">⚙️</button>
         <button id="btn-logout" class="btn-ghost">Uitloggen</button>
       </div>
     </header>
@@ -787,7 +751,6 @@
     <div id="main-layout" class="main-layout">
       <div class="panel">
         <div id="turn-banner" class="turn-banner"></div>
-        <div id="vip-hint-box" class="vip-hint-box hidden"></div>
         <div id="player-action-box" class="action-box hidden" style="margin-bottom:12px;"></div>
 
         <div class="board-wrapper">
@@ -853,7 +816,7 @@
         <h2 style="margin:0 0 8px; color:var(--gold-light);">YouTube in Repeatstand</h2>
         <p class="small-muted" style="margin:0 0 14px; font-size:0.95rem;">
           Plak hier een YouTube-link (of afspeellijst). Deze blijft de hele avond automatisch op repeat afspelen.
-          Als jouw surprise aan de beurt is, schuif je het scherm omhoog om de plattegrond van het huis te tonen!
+          Schuif het scherm omhoog om de plattegrond van het huis te tonen!
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <input id="tv-yt-url-input" class="modal-input" style="flex:1; min-width:220px; margin:0;" type="text"
@@ -896,49 +859,8 @@
         <button id="btn-admin-newgame" class="btn-red">🔄 Nieuw Spel Genereren (Schud alles opnieuw)</button>
 
         <div style="border-top:1px solid var(--border); padding-top:10px;">
-          <strong class="small-muted">Spelers loskoppelen (bij typfout naam):</strong>
+          <strong class="small-muted">Spelers loskoppelen (bijv. bij typfout in naam):</strong>
           <div id="admin-seats-list" style="margin-top:8px; display:flex; flex-direction:column; gap:6px;"></div>
-        </div>
-
-        <div style="border-top:1px solid var(--border); padding-top:10px;">
-          <button id="btn-unlock-sint" class="btn-ghost" style="width:100%; border-color:var(--gold); color:var(--gold-light);">
-            🔐 Sint-Geheim (Alleen voor de Spelleider)
-          </button>
-          <div id="sint-secret-panel" class="hidden" style="margin-top:10px; background:rgba(245,158,11,0.1); padding:12px; border-radius:10px; border:1px solid var(--gold);">
-            <label class="small-muted" style="color:var(--gold-light); font-weight:700;">👑 Voornaam van het Lootje (zij wint altijd):</label>
-            <input id="admin-vip-input" class="modal-input" type="text" placeholder="Bijv. Sophie" />
-
-            <label class="small-muted" style="color:var(--gold-light); font-weight:700;">📍 Ruimte waar het slachtoffer &amp; cadeau ligt:</label>
-            <select id="admin-room-select" class="game-select"></select>
-
-            <label class="small-muted" style="color:var(--gold-light); font-weight:700;">🕵️ Dader (optioneel vastzetten voor jouw rijmpjes):</label>
-            <select id="admin-suspect-select" class="game-select"></select>
-
-            <label class="small-muted" style="color:var(--gold-light); font-weight:700;">🛠️ Attribuut (optioneel vastzetten voor jouw rijmpjes):</label>
-            <select id="admin-attr-select" class="game-select"></select>
-
-            <div class="small-muted" style="margin:6px 0 4px; color:#fde68a;">
-              ✍️ <strong>3 geheime tip-gedichtjes</strong> (je mag <code>{kamer}</code>, <code>{attribuut}</code> en <code>{verdachte}</code> gebruiken, of je eigen cryptische rijm typen!):
-            </div>
-            <label class="small-muted">Tip-gedichtje 1 (na beurt 1):</label>
-            <textarea id="admin-tip1-input" class="modal-input" rows="3"></textarea>
-
-            <label class="small-muted">Tip-gedichtje 2 (na beurt 2):</label>
-            <textarea id="admin-tip2-input" class="modal-input" rows="3"></textarea>
-
-            <label class="small-muted">Tip-gedichtje 3 (na beurt 3):</label>
-            <textarea id="admin-tip3-input" class="modal-input" rows="3"></textarea>
-
-            <label class="small-muted" style="color:var(--gold-light); font-weight:700;">📜 Eindgedicht (verschijnt in het confettischerm):</label>
-            <textarea id="admin-poem-input" class="modal-input" rows="4" placeholder="Plak of typ hier jouw Kerstavondgedicht..."></textarea>
-
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-              <button id="btn-save-sint" class="btn-gold" style="flex:1;">💾 Opslaan</button>
-              <button id="btn-next-tip-vip" class="btn-green" style="flex:1;">💌 +1 Tip-gedicht sturen</button>
-              <button id="btn-boost-vip" class="btn-ghost" style="border-color:var(--gold); color:var(--gold-light);">🚀 Alle 3</button>
-            </div>
-            <div id="admin-vip-status" class="small-muted" style="margin-top:8px;"></div>
-          </div>
         </div>
       </div>
     </div>
@@ -949,7 +871,7 @@
     <div class="modal-card">
       <h3 style="margin:0 0 6px; color:var(--gold-light);">⚖️ Officiële Beschuldiging</h3>
       <p id="accuse-modal-desc" class="small-muted" style="margin:0 0 12px;">
-        Weet je 100% zeker wat er in de Kerstavond-envelop zit? Let op: als je fout zit, lig je uit het spel (je blijft wel kaarten laten zien)!
+        Weet je 100% zeker wat er in de geheime envelop zit? Let op: als je fout zit, lig je uit het spel (je blijft wel kaarten laten zien)!
       </p>
       <div class="form-grid">
         <div>
@@ -981,16 +903,12 @@
     </div>
   </div>
 
-  <!-- WIN / CONFETTI + POEM MODAL -->
+  <!-- WIN / CONFETTI MODAL -->
   <div id="win-poem-modal" class="modal-backdrop hidden" style="z-index: 150;">
     <div class="modal-card win-modal-card">
       <h2 id="win-modal-title" style="margin:0 0 8px; color:#86efac;"></h2>
       <div id="win-modal-gift-spot" class="gift-spot-banner"></div>
       <div id="win-modal-cards" class="cards-grid" style="margin-top:10px;"></div>
-      <div id="win-modal-poem-wrap" class="hidden">
-        <div style="margin-top:14px; font-weight:800; color:var(--gold-light);">📜 Gedicht van Kerstavond</div>
-        <div id="win-modal-poem" class="poem-scroll"></div>
-      </div>
       <button id="btn-close-win-modal" class="btn-gold" style="margin-top:16px; width:100%;">Sluiten</button>
     </div>
   </div>
@@ -1002,10 +920,10 @@
 
     const firebaseConfig = {
       apiKey: "AIzaSyAHpzoRnkh6OPysUptwoxBDziwqgRUzzOk",
-      authDomain: "Kerstavondavond.firebaseapp.com",
-      databaseURL: "https://Kerstavondavond-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "Kerstavondavond",
-      storageBucket: "Kerstavondavond.firebasestorage.app",
+      authDomain: "sinterklaasavond.firebaseapp.com",
+      databaseURL: "https://sinterklaasavond-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "sinterklaasavond",
+      storageBucket: "sinterklaasavond.firebasestorage.app",
       messagingSenderId: "154605798802",
       appId: "1:154605798802:web:a319ebd7e2f70e9587ed4b",
       measurementId: "G-57K33ZLJB8"
@@ -1017,25 +935,18 @@
     const gameRef = ref(db, "cluedoGame");
     const notesRef = ref(db, "cluedoNotes");
 
-    // 👑 OPTIONEEEL VOORAF INVULLEN (of tijdens de avond via ?beheer=1 -> 🔐 Sint-Geheim, code 0512):
-    const DEFAULT_VIP_NAME = "";
-    const DEFAULT_FORCED_ROOM = "";    // bijv. "huiskamer", "schoorsteen", "pakjeskamer", etc.
-    const DEFAULT_FORCED_SUSPECT = ""; // bijv. "tandarts", "agent", etc. (leeg = willekeurig)
-    const DEFAULT_FORCED_ATTR = "";    // bijv. "tandartsboor", "handboeien", etc. (leeg = willekeurig)
-    const DEFAULT_TIP_POEM_1 = `Psst... Sint keek stiekem even met je mee,
-En schrijft alleen voor jou dit rijmpje, heel tevree:
-De juiste kamer is {kamer} — onthoud dat maar goed,
-Maar verklap nog niets aan de rest van de stoet!`;
-    const DEFAULT_TIP_POEM_2 = `Piet zag jou net zo knap speuren door het huis,
-Dus fluistert hij jou dit geheimpje stiekem thuis:
-Het gebruikte voorwerp is {attribuut},
-Speur nu maar vrolijk verder — niemand die jou stuit!`;
-    const DEFAULT_TIP_POEM_3 = `De allerlaatste aanwijzing, maar hou je lach nog in:
-De dader van het hele spel is {verdachte}, naar Sint zijn zin!
-Je hebt nu alle drie de stukjes op een rij,
-Doe snel een beschuldiging en maak jezelf blij!`;
-    const DEFAULT_POEM = ``;
-    const SINT_SECRET_PIN = "0512";
+    // Fallback voor afbeeldingen in de map met index.html (.png -> .jpg -> .jpeg -> .webp -> emoji)
+    window._nextImgExt = function(img, id) {
+      const exts = ["jpg", "jpeg", "webp", "PNG", "JPG"];
+      const step = Number(img.dataset.step || "0");
+      if (step < exts.length) {
+        img.dataset.step = String(step + 1);
+        img.src = `${id}.${exts[step]}`;
+      } else {
+        img.style.display = "none";
+        if (img.nextElementSibling) img.nextElementSibling.style.display = "flex";
+      }
+    };
 
     const ROLES = [
       { id: "actrice", name: "De Actrice", color: "#ef4444", textColor: "#fff", emoji: "🎭", start: { x: 0, y: 9 }, attrId: "theatermasker" },
@@ -1152,6 +1063,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
     let myPlayerName = localStorage.getItem("cluedo_name") || "";
     let mySeatIndex = null;
     let activeTab = "cards";
+    let lastKnownGameId = null;
     let lastAnimatedMoveId = null;
     let animOverrides = {};
     let animTimer = null;
@@ -1171,13 +1083,8 @@ Doe snel een beschuldiging en maak jezelf blij!`;
     if (urlParams.get("mode") === "tv") {
       clientMode = "tv";
     }
-    const isAdminMode = urlParams.get("beheer") === "1" || urlParams.get("admin") === "1";
-    if (isAdminMode) {
-      document.getElementById("btn-open-admin").classList.remove("hidden");
-      document.getElementById("btn-open-admin-login").classList.remove("hidden");
-    }
 
-    // Geheime snelkoppeling voor spelleider: 5x snel klikken op de titel opent beheer
+    // Snelkoppeling: 5x snel klikken op de titel opent ook beheer
     let secretTapCount = 0;
     let secretTapTimer = null;
     function handleSecretTitleTap() {
@@ -1233,13 +1140,17 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         ? `&origin=${encodeURIComponent(location.origin)}`
         : "";
       if (parsed.videoId && (!parsed.listId || /^RD/i.test(parsed.listId))) {
-        return `https://www.youtube.com/embed/${encodeURIComponent(parsed.videoId)}?autoplay=1&loop=1&playlist=${encodeURIComponent(parsed.videoId)}&rel=0&playsinline=1&enablejsapi=1${originParam}`;
+        const vid = encodeURIComponent(parsed.videoId);
+        return `https://www.youtube.com/embed/${vid}?autoplay=1&loop=1&playlist=${vid}&rel=0&playsinline=1&enablejsapi=1${originParam}`;
       }
       if (parsed.videoId && parsed.listId) {
-        return `https://www.youtube.com/embed/${encodeURIComponent(parsed.videoId)}?list=${encodeURIComponent(parsed.listId)}&autoplay=1&loop=1&rel=0&playsinline=1&enablejsapi=1${originParam}`;
+        const vid = encodeURIComponent(parsed.videoId);
+        const lid = encodeURIComponent(parsed.listId);
+        return `https://www.youtube.com/embed/${vid}?list=${lid}&autoplay=1&loop=1&rel=0&playsinline=1&enablejsapi=1${originParam}`;
       }
       if (parsed.listId) {
-        return `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(parsed.listId)}&autoplay=1&loop=1&rel=0&playsinline=1&enablejsapi=1${originParam}`;
+        const lid = encodeURIComponent(parsed.listId);
+        return `https://www.youtube.com/embed/videoseries?list=${lid}&autoplay=1&loop=1&rel=0&playsinline=1&enablejsapi=1${originParam}`;
       }
       return "";
     }
@@ -1384,35 +1295,14 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       return a;
     }
 
-    function isVipSeat(seat, data) {
-      if (!seat || !seat.playerName || !data?.vipName) return false;
-      return seat.playerName.trim().toLowerCase() === data.vipName.trim().toLowerCase();
-    }
+    function createFreshGameObject() {
+      const suspectPool = shuffle(ROLES.map(r => r.id));
+      const attrPool = shuffle(ATTRIBUTES.map(a => a.id));
+      const roomPool = shuffle(ROOMS.map(r => r.id));
 
-    function forceEnvelopeCategory(cur, category, targetCardId) {
-      if (!targetCardId || !cur.secretEnvelope || cur.secretEnvelope[category] === targetCardId) return;
-      const oldCard = cur.secretEnvelope[category];
-      cur.seats.forEach(s => {
-        if (!Array.isArray(s.cards)) return;
-        const idx = s.cards.indexOf(targetCardId);
-        if (idx !== -1) s.cards[idx] = oldCard;
-      });
-      cur.secretEnvelope[category] = targetCardId;
-    }
-
-    function createFreshGameObject(opts = {}) {
-      const vipName = opts.vipName ?? DEFAULT_VIP_NAME;
-      const forcedRoom = ROOM_MAP[opts.forcedRoom] ? opts.forcedRoom : (ROOM_MAP[DEFAULT_FORCED_ROOM] ? DEFAULT_FORCED_ROOM : "");
-      const forcedSuspect = ROLE_MAP[opts.forcedSuspect] ? opts.forcedSuspect : (ROLE_MAP[DEFAULT_FORCED_SUSPECT] ? DEFAULT_FORCED_SUSPECT : "");
-      const forcedAttr = ATTR_MAP[opts.forcedAttr] ? opts.forcedAttr : (ATTR_MAP[DEFAULT_FORCED_ATTR] ? DEFAULT_FORCED_ATTR : "");
-
-      let suspectPool = shuffle(ROLES.map(r => r.id));
-      let attrPool = shuffle(ATTRIBUTES.map(a => a.id));
-      let roomPool = shuffle(ROOMS.map(r => r.id));
-
-      const chosenSuspect = forcedSuspect ? (suspectPool = suspectPool.filter(x => x !== forcedSuspect), forcedSuspect) : suspectPool.pop();
-      const chosenAttr = forcedAttr ? (attrPool = attrPool.filter(x => x !== forcedAttr), forcedAttr) : attrPool.pop();
-      const chosenRoom = forcedRoom ? (roomPool = roomPool.filter(x => x !== forcedRoom), forcedRoom) : roomPool.pop();
+      const chosenSuspect = suspectPool.pop();
+      const chosenAttr = attrPool.pop();
+      const chosenRoom = roomPool.pop();
 
       const secretEnvelope = {
         suspect: chosenSuspect,
@@ -1442,15 +1332,6 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       return {
         gameId: "game_" + Date.now(),
         status: "LOBBY",
-        vipName: vipName || "",
-        forcedRoom,
-        forcedSuspect,
-        forcedAttr,
-        tipPoem1: opts.tipPoem1 ?? DEFAULT_TIP_POEM_1,
-        tipPoem2: opts.tipPoem2 ?? DEFAULT_TIP_POEM_2,
-        tipPoem3: opts.tipPoem3 ?? DEFAULT_TIP_POEM_3,
-        poem: opts.poem ?? DEFAULT_POEM,
-        vipHintsUnlocked: 0,
         secretEnvelope,
         turnIndex: 0,
         phase: "ROLL_OR_PASSAGE",
@@ -1480,7 +1361,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
     function getNextActiveSeat(seats, fromIdx) {
       for (let i = 1; i <= 7; i++) {
         const idx = (fromIdx + i) % 7;
-        if (!seats[idx].eliminated) return idx;
+        if (!seats[idx].eliminated && seats[idx].playerName) return idx;
       }
       return -1;
     }
@@ -1489,7 +1370,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       return `
         <div class="clue-card-art">
           <img src="${card.id}.png" alt="${esc(card.name)}"
-               onerror="if(!this.dataset.j){this.dataset.j='1';this.src='${card.id}.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}" />
+               onerror="window._nextImgExt(this, '${card.id}')" />
           <div class="clue-card-emoji" style="display:none;">${card.emoji}</div>
         </div>
       `;
@@ -1498,20 +1379,9 @@ Doe snel een beschuldiging en maak jezelf blij!`;
     function roleThumbHTML(role) {
       return `
         <img class="pawn-thumb" src="${role.id}.png" alt="${esc(role.name)}"
-             onerror="if(!this.dataset.j){this.dataset.j='1';this.src='${role.id}.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}" />
+             onerror="window._nextImgExt(this, '${role.id}')" />
         <span style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">${role.emoji}</span>
       `;
-    }
-
-    function formatTipPoem(template, env) {
-      if (!template || !env) return "";
-      const kamer = CARD_MAP[env.room]?.name || "";
-      const attribuut = CARD_MAP[env.attribute]?.name || "";
-      const verdachte = CARD_MAP[env.suspect]?.name || "";
-      return String(template)
-        .replace(/\{kamer\}/gi, kamer)
-        .replace(/\{attribuut\}/gi, attribuut)
-        .replace(/\{verdachte\}/gi, verdachte);
     }
 
     function computeReachable(seat, stepsLeft, allSeats) {
@@ -1523,85 +1393,134 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       const reachableRooms = {};
       const reachableHallExact = {};
       const reachableHallFallback = {};
-
-      function findShortestRoomPaths(startNodes, startDist, forbiddenRoomId) {
-        const visited = new Set();
-        const queue = [];
-        startNodes.forEach(sn => {
-          visited.add(`${sn.x},${sn.y}`);
-          queue.push({ x: sn.x, y: sn.y, dist: startDist, path: sn.path });
-          if (startDist <= stepsLeft) reachableHallFallback[`${sn.x},${sn.y}`] = sn.path;
-        });
-
-        while (queue.length > 0) {
-          const cur = queue.shift();
-          if (cur.dist + 1 <= stepsLeft) {
-            ROOMS.forEach(rm => {
-              if (rm.id === forbiddenRoomId) return;
-              const hitsDoor = rm.doors.some(d => d.hx === cur.x && d.hy === cur.y);
-              if (hitsDoor && !reachableRooms[rm.id]) {
-                const centerCell = rm.cells[Math.floor(rm.cells.length / 2)];
-                reachableRooms[rm.id] = [...cur.path, { x: centerCell.x, y: centerCell.y, roomId: rm.id }];
-              }
-            });
-          }
-          if (cur.dist >= stepsLeft) continue;
-
-          for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-            const nx = cur.x + dx, ny = cur.y + dy;
-            if (nx < 0 || nx >= GRID_COLS || ny < 0 || ny >= GRID_ROWS) continue;
-            if (getRoomAt(nx, ny)) continue;
-            const key = `${nx},${ny}`;
-            if (occupied.has(key) || visited.has(key)) continue;
-            visited.add(key);
-            const np = [...cur.path, { x: nx, y: ny }];
-            if (cur.dist + 1 <= stepsLeft) reachableHallFallback[key] = np;
-            queue.push({ x: nx, y: ny, dist: cur.dist + 1, path: np });
-          }
-        }
-      }
-
-      let dfsOps = 0;
-      function findExactHallPaths(x, y, dist, visitedSet, path) {
-        if (dfsOps > 4000) return;
-        dfsOps++;
-        if (dist === stepsLeft) {
-          const key = `${x},${y}`;
-          if (!reachableHallExact[key]) reachableHallExact[key] = [...path];
-          return;
-        }
-        for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-          const nx = x + dx, ny = y + dy;
-          if (nx < 0 || nx >= GRID_COLS || ny < 0 || ny >= GRID_ROWS) continue;
-          if (getRoomAt(nx, ny)) continue;
-          const key = `${nx},${ny}`;
-          if (occupied.has(key) || visitedSet.has(key)) continue;
-          visitedSet.add(key);
-          path.push({ x: nx, y: ny });
-          findExactHallPaths(nx, ny, dist + 1, visitedSet, path);
-          path.pop();
-          visitedSet.delete(key);
-        }
-      }
+      const hallMinDist = {};
+      const startNodes = [];
 
       if (seat.roomId) {
         const curRoom = ROOM_MAP[seat.roomId];
-        const startNodes = [];
         curRoom.doors.forEach(d => {
-          if (!occupied.has(`${d.hx},${d.hy}`)) {
-            startNodes.push({ x: d.hx, y: d.hy, path: [{ x: seat.x, y: seat.y }, { x: d.hx, y: d.hy }] });
+          const hk = `${d.hx},${d.hy}`;
+          if (!occupied.has(hk)) {
+            startNodes.push({
+              x: d.hx,
+              y: d.hy,
+              dist: 1,
+              path: [{ x: seat.x, y: seat.y }, { x: d.hx, y: d.hy }]
+            });
           }
         });
-        if (startNodes.length > 0) {
-          findShortestRoomPaths(startNodes, 1, seat.roomId);
-          startNodes.forEach(sn => {
-            findExactHallPaths(sn.x, sn.y, 1, new Set([`${sn.x},${sn.y}`]), [...sn.path]);
+      } else {
+        startNodes.push({
+          x: seat.x,
+          y: seat.y,
+          dist: 0,
+          path: [{ x: seat.x, y: seat.y }]
+        });
+      }
+
+      if (startNodes.length === 0) {
+        return { reachableRooms: {}, reachableHalls: {} };
+      }
+
+      const forbiddenRoomId = seat.roomId || null;
+      const visited = new Set();
+      const queue = [];
+
+      startNodes.forEach(sn => {
+        const sk = `${sn.x},${sn.y}`;
+        if (!visited.has(sk)) {
+          visited.add(sk);
+          queue.push({ x: sn.x, y: sn.y, dist: sn.dist, path: sn.path });
+          if (sn.dist <= stepsLeft) {
+            hallMinDist[sk] = { x: sn.x, y: sn.y, dist: sn.dist, path: sn.path };
+            if (sn.dist > 0) reachableHallFallback[sk] = sn.path;
+          }
+        }
+      });
+
+      while (queue.length > 0) {
+        const cur = queue.shift();
+        if (cur.dist + 1 <= stepsLeft) {
+          ROOMS.forEach(rm => {
+            if (rm.id === forbiddenRoomId) return;
+            const hitsDoor = rm.doors.some(d => d.hx === cur.x && d.hy === cur.y);
+            if (hitsDoor && !reachableRooms[rm.id]) {
+              const centerCell = rm.cells[Math.floor(rm.cells.length / 2)];
+              reachableRooms[rm.id] = [...cur.path, { x: centerCell.x, y: centerCell.y, roomId: rm.id }];
+            }
           });
         }
-      } else {
-        findShortestRoomPaths([{ x: seat.x, y: seat.y, path: [{ x: seat.x, y: seat.y }] }], 0, null);
-        findExactHallPaths(seat.x, seat.y, 0, new Set([`${seat.x},${seat.y}`]), [{ x: seat.x, y: seat.y }]);
+        if (cur.dist >= stepsLeft) continue;
+
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = cur.x + dx, ny = cur.y + dy;
+          if (nx < 0 || nx >= GRID_COLS || ny < 0 || ny >= GRID_ROWS) continue;
+          if (getRoomAt(nx, ny)) continue;
+          const key = `${nx},${ny}`;
+          if (occupied.has(key) || visited.has(key)) continue;
+          visited.add(key);
+          const np = [...cur.path, { x: nx, y: ny }];
+          const nd = cur.dist + 1;
+          if (nd <= stepsLeft) {
+            hallMinDist[key] = { x: nx, y: ny, dist: nd, path: np };
+            if (nd > 0) reachableHallFallback[key] = np;
+          }
+          queue.push({ x: nx, y: ny, dist: nd, path: np });
+        }
       }
+
+      const candidates = [];
+      Object.entries(hallMinDist).forEach(([key, info]) => {
+        if (info.dist === stepsLeft) {
+          reachableHallExact[key] = info.path;
+        } else if (info.dist > 0 && info.dist < stepsLeft && (stepsLeft - info.dist) % 2 === 0) {
+          candidates.push({ key, tx: info.x, ty: info.y });
+        }
+      });
+
+      const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      candidates.forEach(({ key, tx, ty }) => {
+        let found = null;
+
+        for (const sn of startNodes) {
+          if (found) break;
+          if (sn.dist > stepsLeft) continue;
+          let ops = 0;
+
+          function dfsTarget(x, y, dist, vis, path) {
+            if (found || ops > 500) return;
+            ops++;
+            const rem = stepsLeft - dist;
+            const manhattan = Math.abs(x - tx) + Math.abs(y - ty);
+            if (manhattan > rem || (manhattan % 2) !== (rem % 2)) return;
+            if (dist === stepsLeft) {
+              if (x === tx && y === ty) found = [...path];
+              return;
+            }
+            for (const [dx, dy] of DIRS) {
+              const nx = x + dx, ny = y + dy;
+              if (nx < 0 || nx >= GRID_COLS || ny < 0 || ny >= GRID_ROWS) continue;
+              if (getRoomAt(nx, ny)) continue;
+              if (nx === tx && ny === ty && dist + 1 < stepsLeft) continue;
+              const nk = `${nx},${ny}`;
+              if (occupied.has(nk) || vis.has(nk)) continue;
+              vis.add(nk);
+              path.push({ x: nx, y: ny });
+              dfsTarget(nx, ny, dist + 1, vis, path);
+              path.pop();
+              vis.delete(nk);
+              if (found) return;
+            }
+          }
+
+          const vis = new Set([`${sn.x},${sn.y}`]);
+          dfsTarget(sn.x, sn.y, sn.dist, vis, [...sn.path]);
+        }
+
+        if (found) {
+          reachableHallExact[key] = found;
+        }
+      });
 
       return {
         reachableRooms,
@@ -1609,25 +1528,8 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       };
     }
 
-    function rollDiceSmart(seat, seats, isVip) {
-      if (!isVip) {
-        return [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)];
-      }
-      const goodSums = [];
-      for (let sum = 5; sum <= 11; sum++) {
-        const reach = computeReachable(seat, sum, seats);
-        if (Object.keys(reach.reachableRooms).length > 0) goodSums.push(sum);
-      }
-      if (goodSums.length === 0) {
-        return [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)];
-      }
-      const targetSum = goodSums[Math.floor(Math.random() * goodSums.length)];
-      const pairs = [];
-      for (let d1 = 1; d1 <= 6; d1++) {
-        const d2 = targetSum - d1;
-        if (d2 >= 1 && d2 <= 6) pairs.push([d1, d2]);
-      }
-      return pairs[Math.floor(Math.random() * pairs.length)];
+    function rollFairDice() {
+      return [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)];
     }
 
     function renderBoard() {
@@ -1711,7 +1613,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
             inner = `
               <div class="pawn ${isTurn ? "active-pawn" : ""} ${pawnSeat.eliminated ? "eliminated-pawn" : ""}"
                    style="background:${role.color}; color:${role.textColor}; border-color:${role.color};"
-                   title="${esc(role.name)} (${esc(pawnSeat.playerName || 'Vrij')})">
+                   title="${role.name} (${esc(pawnSeat.playerName || 'Vrij')})">
                 <div class="pawn-thumb-wrap">
                   ${roleThumbHTML(role)}
                 </div>
@@ -1755,56 +1657,22 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       }
     }
 
-    function renderVipSecretHint() {
-      const box = document.getElementById("vip-hint-box");
-      if (clientMode !== "player" || mySeatIndex === null || !gameState || gameState.status !== "PLAYING") {
-        box.classList.add("hidden");
-        return;
-      }
-      const mySeat = gameState.seats[mySeatIndex];
-      const level = gameState.vipHintsUnlocked || 0;
-      if (!isVipSeat(mySeat, gameState) || level <= 0) {
-        box.classList.add("hidden");
-        return;
-      }
-
-      const env = gameState.secretEnvelope;
-      const t1 = formatTipPoem(gameState.tipPoem1 || DEFAULT_TIP_POEM_1, env).trim();
-      const t2 = formatTipPoem(gameState.tipPoem2 || DEFAULT_TIP_POEM_2, env).trim();
-      const t3 = formatTipPoem(gameState.tipPoem3 || DEFAULT_TIP_POEM_3, env).trim();
-
-      const cards = [];
-      if (level >= 1 && t1) cards.push(`<div class="tip-poem-card">${esc(t1)}</div>`);
-      if (level >= 2 && t2) cards.push(`<div class="tip-poem-card">${esc(t2)}</div>`);
-      if (level >= 3 && t3) cards.push(`<div class="tip-poem-card">${esc(t3)}</div>`);
-
-      box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong style="color:#fde68a;">📜 Geheime Sint-Rijmpjes (alleen voor jou!)</strong>
-          <span class="small-muted" style="color:#fde68a;">${Math.min(level, 3)}/3</span>
-        </div>
-        ${cards.join("")}
-        ${level >= 3 ? `<div style="margin-top:8px; color:#86efac; font-weight:700; font-size:0.88rem;">✨ Je hebt alle 3 de rijmpjes! Klik in je beurt op "⚖️ Beschuldigen" en vul de antwoorden in om te winnen!</div>` : ""}
-      `;
-      box.classList.remove("hidden");
-    }
-
-    function openWinPoemModal() {
+    function openWinModal() {
       if (!gameState || gameState.status !== "WON") return;
       const env = gameState.secretEnvelope;
-      const winSeat = gameState.winner !== null ? gameState.seats[gameState.winner] : null;
+      const winSeat = gameState.winner != null ? gameState.seats[gameState.winner] : null;
       const winRole = winSeat ? ROLE_MAP[winSeat.roleId] : null;
       const roomCard = CARD_MAP[env.room];
 
       document.getElementById("win-modal-title").textContent =
-        `🎉 ${winSeat ? `${winSeat.playerName} (${winRole.name})` : "De Winnares"} heeft het opgelost!`;
+        `🎉 ${winSeat ? `${winSeat.playerName} (${winRole.name})` : "De Winnaar"} heeft het opgelost!`;
 
       document.getElementById("win-modal-gift-spot").innerHTML = `
         <div style="font-size:1.08rem; font-weight:800; color:#86efac;">
-          📍 Het slachtoffer ligt in: ${roomCard.emoji} ${esc(roomCard.name)}!
+          📍 De moord is gepleegd in: ${roomCard.emoji} ${esc(roomCard.name)}!
         </div>
         <div class="small-muted" style="color:#fde68a; margin-top:4px;">
-          🎁 Zoek snel in deze ruimte — daar ligt jouw Kerstavondcadeau verstopt!
+          🕵️ Het mysterie op Hilverbeek 14 is helemaal ontrafeld!
         </div>
       `;
 
@@ -1816,15 +1684,6 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         </div>
       `).join("");
 
-      const poemWrap = document.getElementById("win-modal-poem-wrap");
-      const poemText = (gameState.poem || "").trim();
-      if (poemText) {
-        document.getElementById("win-modal-poem").textContent = poemText;
-        poemWrap.classList.remove("hidden");
-      } else {
-        poemWrap.classList.add("hidden");
-      }
-
       document.getElementById("win-poem-modal").classList.remove("hidden");
     }
 
@@ -1833,8 +1692,6 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       const actionBox = document.getElementById("player-action-box");
       const statusSide = document.getElementById("status-side-panel");
       if (!gameState) return;
-
-      renderVipSecretHint();
 
       if (gameState.status === "LOBBY") {
         const joinedCount = gameState.seats.filter(s => s.playerName).length;
@@ -1845,7 +1702,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
               <strong style="color:var(--gold-light); font-size:1.05rem;">⏳ Wachten in de Lobby (${joinedCount}/7 spelers binnen)</strong>
               <div class="small-muted">Je kunt alvast je 3 geheime kaarten bekijken en afstrepen op je detectiveblad!</div>
             </div>
-            <button class="btn-green" data-action="start-game">▶️ Spel Starten!</button>
+            <button class="btn-green" data-action="start-game" ${joinedCount === 0 ? "disabled" : ""}>▶️ Spel Starten!</button>
           </div>
         `;
         actionBox.classList.add("hidden");
@@ -1856,13 +1713,13 @@ Doe snel een beschuldiging en maak jezelf blij!`;
 
       if (gameState.status === "WON" || gameState.status === "LOST") {
         const env = gameState.secretEnvelope;
-        const winSeat = gameState.winner !== null ? gameState.seats[gameState.winner] : null;
+        const winSeat = gameState.winner != null ? gameState.seats[gameState.winner] : null;
         const winRole = winSeat ? ROLE_MAP[winSeat.roleId] : null;
         const roomCard = CARD_MAP[env.room];
 
         bannerEl.className = "turn-banner my-turn";
         bannerEl.innerHTML = gameState.status === "WON"
-          ? `<strong style="font-size:1.15rem; color:#86efac;">🎉 ${esc(winSeat.playerName)} (${winRole.name}) HEEFT HET MYSTERIE OPGELOST! 🎁</strong>`
+          ? `<strong style="font-size:1.15rem; color:#86efac;">🎉 ${esc(winSeat?.playerName || winRole?.name || "De Winnaar")} (${winRole?.name || ""}) HEEFT HET MYSTERIE OPGELOST! 🔍</strong>`
           : `<strong style="font-size:1.15rem; color:#fca5a5;">😱 Alle spelers liggen uit het spel!</strong>`;
 
         if (gameState.status === "WON") {
@@ -1872,7 +1729,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
           }
           if (shownWinModalGameId !== gameState.gameId) {
             shownWinModalGameId = gameState.gameId;
-            openWinPoemModal();
+            openWinModal();
           }
         }
 
@@ -1882,7 +1739,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         statusSide.innerHTML = `
           <h3 style="margin:0 0 8px; color:var(--gold-light); text-align:center;">✉️ De Geheime Envelop</h3>
           <div class="gift-spot-banner" style="text-align:center; padding:8px; margin:0 0 10px;">
-            <strong>📍 Slachtoffer &amp; Cadeau:</strong> ${roomCard.emoji} ${esc(roomCard.name)}
+            <strong>📍 Plaats delict:</strong> ${roomCard.emoji} ${esc(roomCard.name)}
           </div>
           <div class="cards-grid">
             ${[CARD_MAP[env.suspect], CARD_MAP[env.attribute], roomCard].map(c => `
@@ -1893,7 +1750,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
               </div>
             `).join("")}
           </div>
-          ${gameState.status === "WON" ? `<button class="btn-green" style="width:100%; margin-top:12px;" data-action="show-win-modal">📜 Toon Gedicht &amp; Confettischerm</button>` : ""}
+          ${gameState.status === "WON" ? `<button class="btn-green" style="width:100%; margin-top:12px;" data-action="show-win-modal">🎉 Toon Oplossing &amp; Confetti</button>` : ""}
           <button class="btn-gold" style="width:100%; margin-top:8px;" data-action="new-game">🔄 Nieuw Spel Starten</button>
         `;
         return;
@@ -1917,7 +1774,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         const sug = gameState.suggestion;
         const checker = gameState.seats[sug.checkingSeatIndex];
         const checkerRole = ROLE_MAP[checker.roleId];
-        statusLine = `Vermoeden: <strong>${ROLE_MAP[sug.suspectId].name}</strong> in <strong>${ROOM_MAP[sug.roomId].name}</strong> met <strong>${CARD_MAP[sug.attributeId].name}</strong>.<br>⏳ Wachten op weerlegging door <strong>${esc(checker.playerName || checkerRole.name)}</strong> (${checkerRole.name})...`;
+        statusLine = `Vermoeden: <strong>${ROLE_MAP[sug.suspectId].name}</strong> in <strong>${ROOM_MAP[sug.roomId].name}</strong> met <strong>${CARD_MAP[sug.attributeId].name}</strong>. Wachten op <strong>${esc(checker.playerName || checkerRole.name)}</strong> (${checkerRole.name})...`;
       } else if (gameState.phase === "END_OR_ACCUSE") {
         statusLine = "Beurt bijna klaar (mag nog een beschuldiging doen of beurt doorgeven).";
       }
@@ -1954,11 +1811,11 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         return;
       }
 
-      const newKey = `${gameState.gameId}|${gameState.status}|${gameState.turnIndex}|${gameState.phase}|${gameState.stepsLeft}|${gameState.suggestion?.checkingSeatIndex}|${gameState.suggestion?.revealedCard}|${mySeatIndex}|${gameState.vipHintsUnlocked}`;
+      const mySeat = gameState.seats[mySeatIndex];
+      const newKey = `${gameState.gameId}|${gameState.turnIndex}|${gameState.status}|${gameState.phase}|${gameState.stepsLeft}|${gameState.suggestion?.checkingSeatIndex}|${gameState.suggestion?.revealedCard}|${mySeatIndex}|${mySeat?.wasPulledToRoom}|${mySeat?.roomId}|${mySeat?.eliminated}`;
       if (newKey === lastActionBoxKey) return;
       lastActionBoxKey = newKey;
 
-      const mySeat = gameState.seats[mySeatIndex];
       let actionHTML = "";
 
       if (gameState.phase === "REFUTING" && gameState.suggestion?.checkingSeatIndex === mySeatIndex) {
@@ -2080,6 +1937,12 @@ Doe snel een beschuldiging en maak jezelf blij!`;
             </div>
           `;
         }
+      } else if (mySeat.eliminated) {
+        actionHTML = `
+          <div style="background:rgba(239,68,68,0.14); border:1px solid rgba(248,113,113,0.45); border-radius:10px; padding:10px; font-size:0.86rem; color:#fca5a5;">
+            💀 Je ligt uit het spel na een foute beschuldiging, maar je blijft wel kaarten laten zien als iemand een vermoeden uitspreekt.
+          </div>
+        `;
       }
 
       if (actionHTML) {
@@ -2202,54 +2065,21 @@ Doe snel een beschuldiging en maak jezelf blij!`;
 
     function renderAdminModalList() {
       if (!gameState) return;
+      const startBtn = document.getElementById("btn-admin-start");
+      if (startBtn) {
+        const hasPlayers = gameState.seats.some(s => s.playerName);
+        startBtn.disabled = gameState.status !== "LOBBY" || !hasPlayers;
+      }
+
       document.getElementById("admin-seats-list").innerHTML = gameState.seats.map(s => {
         const r = ROLE_MAP[s.roleId];
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.05); padding:6px 10px; border-radius:8px;">
-            <span>${r.emoji} <strong>${r.name}</strong>: ${s.playerName ? esc(s.playerName) : "<em>vrij</em>"}</span>
+            <span><strong>${r.name}</strong>: ${s.playerName ? esc(s.playerName) : "<em>vrij</em>"}</span>
             ${s.playerName ? `<button class="btn-ghost" style="padding:4px 8px; font-size:0.78rem;" data-action="kick-seat" data-seat="${s.index}">Vrijgeven</button>` : ""}
           </div>
         `;
       }).join("");
-
-      const roomSel = document.getElementById("admin-room-select");
-      if (roomSel && roomSel.options.length === 0) {
-        roomSel.innerHTML = `<option value="">🎲 Willekeurig</option>` +
-          ROOMS.map(rm => `<option value="${rm.id}">${rm.emoji} ${rm.name}</option>`).join("");
-      }
-      if (roomSel && document.activeElement !== roomSel) roomSel.value = gameState.forcedRoom || "";
-
-      const suspSel = document.getElementById("admin-suspect-select");
-      if (suspSel && suspSel.options.length === 0) {
-        suspSel.innerHTML = `<option value="">🎲 Willekeurig</option>` +
-          ROLES.map(r => `<option value="${r.id}">${r.emoji} ${r.name}</option>`).join("");
-      }
-      if (suspSel && document.activeElement !== suspSel) suspSel.value = gameState.forcedSuspect || "";
-
-      const attrSel = document.getElementById("admin-attr-select");
-      if (attrSel && attrSel.options.length === 0) {
-        attrSel.innerHTML = `<option value="">🎲 Willekeurig</option>` +
-          ATTRIBUTES.map(a => `<option value="${a.id}">${a.emoji} ${a.name}</option>`).join("");
-      }
-      if (attrSel && document.activeElement !== attrSel) attrSel.value = gameState.forcedAttr || "";
-
-      const bindVal = (id, val) => {
-        const el = document.getElementById(id);
-        if (el && document.activeElement !== el) el.value = val;
-      };
-      bindVal("admin-vip-input", gameState.vipName || "");
-      bindVal("admin-tip1-input", gameState.tipPoem1 ?? DEFAULT_TIP_POEM_1);
-      bindVal("admin-tip2-input", gameState.tipPoem2 ?? DEFAULT_TIP_POEM_2);
-      bindVal("admin-tip3-input", gameState.tipPoem3 ?? DEFAULT_TIP_POEM_3);
-      bindVal("admin-poem-input", gameState.poem || "");
-
-      const vipStatus = document.getElementById("admin-vip-status");
-      if (vipStatus && gameState.secretEnvelope) {
-        const e = gameState.secretEnvelope;
-        vipStatus.innerHTML =
-          `VIP: <strong>${esc(gameState.vipName || "geen")}</strong> (${gameState.vipHintsUnlocked || 0}/3 rijmpjes)<br>` +
-          `Spiekbriefje envelop: <strong>${ROLE_MAP[e.suspect]?.name}</strong> • <strong>${ATTR_MAP[e.attribute]?.name}</strong> • <strong>${ROOM_MAP[e.room]?.name}</strong>`;
-      }
     }
 
     function renderAll() {
@@ -2274,6 +2104,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         mainLayout.classList.add("tv-layout");
         headerId.innerHTML = "📺 8e Groot Scherm (Spelverloop)";
         headerId.style.background = "rgba(245, 158, 11, 0.2)";
+        headerId.style.color = "#fff7ed";
       } else {
         mainLayout.classList.remove("tv-layout");
         const seat = gameState.seats[mySeatIndex];
@@ -2295,7 +2126,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       if (clientMode !== "player" || mySeatIndex === null || !gameState) return;
       const sug = gameState.suggestion;
       if (gameState.phase === "END_OR_ACCUSE" && sug && sug.bySeatIndex === mySeatIndex && sug.revealedCard) {
-        const key = `${gameState.gameId}_${sug.bySeatIndex}_${sug.revealedCard}_${sug.revealedBySeatIndex}_${gameState.lastMoveId}`;
+        const key = `${gameState.gameId}_${sug.id || gameState.lastMoveId}_${sug.revealedCard}_${sug.revealedBySeatIndex}`;
         if (lastShownRevealKey !== key) {
           lastShownRevealKey = key;
           const revSeat = gameState.seats[sug.revealedBySeatIndex];
@@ -2321,8 +2152,11 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       if (!data.lastMoveId || data.lastMoveId === lastAnimatedMoveId) return;
       lastAnimatedMoveId = data.lastMoveId;
 
-      if (!Array.isArray(data.lastPath) || data.lastPath.length <= 1 || data.lastMoveSeat === null) return;
-      if (animTimer) clearInterval(animTimer);
+      if (!Array.isArray(data.lastPath) || data.lastPath.length <= 1 || data.lastMoveSeat == null) return;
+      if (animTimer) {
+        clearInterval(animTimer);
+        animOverrides = {};
+      }
 
       let step = 0;
       const path = data.lastPath;
@@ -2414,6 +2248,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         clientMode = "player";
         myPlayerName = cleanName;
         mySeatIndex = assignedIdx;
+        lastActionBoxKey = "";
         localStorage.setItem("cluedo_mode", "player");
         localStorage.setItem("cluedo_name", cleanName);
         renderAll();
@@ -2438,7 +2273,8 @@ Doe snel een beschuldiging en maak jezelf blij!`;
           sug.revealedBySeatIndex = checker.index;
           sug.revealedCard = match;
           cur.phase = "END_OR_ACCUSE";
-          addLog(cur, `🤫 ${ROLE_MAP[checker.roleId].name} (automatisch) toonde 1 kaart aan ${cur.seats[sug.bySeatIndex].playerName || ROLE_MAP[cur.seats[sug.bySeatIndex].roleId].name}.`, "suggest");
+          const bySeat = cur.seats[sug.bySeatIndex];
+          addLog(cur, `🤫 ${ROLE_MAP[checker.roleId].name} (automatisch) toonde 1 kaart aan ${bySeat.playerName || ROLE_MAP[bySeat.roleId].name}.`, "suggest");
           break;
         } else {
           sug.passedSeats = [...(sug.passedSeats || []), checker.index];
@@ -2462,6 +2298,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
     function doLogout() {
       clientMode = null;
       mySeatIndex = null;
+      lastActionBoxKey = "";
       localStorage.removeItem("cluedo_mode");
       renderAll();
     }
@@ -2512,7 +2349,6 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       const iframe = document.getElementById("tv-yt-iframe");
       if (!handle || !curtain) return;
 
-      // Omhoog schuiven vanaf onderbalk
       let draggingUp = false;
       let startUpY = 0;
       let lastUpDy = 0;
@@ -2559,7 +2395,6 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         }
       });
 
-      // Terug naar beneden schuiven (of klikken) vanaf bovenbalk
       if (pullDownBtn) {
         let draggingDown = false;
         let startDownY = 0;
@@ -2616,94 +2451,39 @@ Doe snel een beschuldiging en maak jezelf blij!`;
     document.getElementById("btn-cancel-accuse").addEventListener("click", () => document.getElementById("accuse-modal").classList.add("hidden"));
     document.getElementById("btn-close-win-modal").addEventListener("click", () => document.getElementById("win-poem-modal").classList.add("hidden"));
 
-    document.getElementById("btn-unlock-sint").addEventListener("click", () => {
-      const panel = document.getElementById("sint-secret-panel");
-      if (!panel.classList.contains("hidden")) {
-        panel.classList.add("hidden");
-        return;
+    async function startLobbyGame() {
+      if (!gameState || !gameState.seats.some(s => s.playerName)) {
+        return alert("Er moet minstens 1 speler ingelogd zijn om te kunnen starten!");
       }
-      const pin = prompt("Voer spelleidercode in:");
-      if (pin === SINT_SECRET_PIN) {
-        panel.classList.remove("hidden");
-      } else if (pin !== null) {
-        alert("Verkeerde code!");
-      }
-    });
-
-    document.getElementById("btn-save-sint").addEventListener("click", async () => {
-      const nameVal = document.getElementById("admin-vip-input").value.trim();
-      const roomVal = document.getElementById("admin-room-select").value;
-      const suspectVal = document.getElementById("admin-suspect-select").value;
-      const attrVal = document.getElementById("admin-attr-select").value;
-      const tip1Val = document.getElementById("admin-tip1-input").value;
-      const tip2Val = document.getElementById("admin-tip2-input").value;
-      const tip3Val = document.getElementById("admin-tip3-input").value;
-      const poemVal = document.getElementById("admin-poem-input").value;
-
       await runTransaction(gameRef, cur => {
-        if (!cur) return cur;
-        cur.vipName = nameVal;
-        cur.forcedRoom = roomVal;
-        cur.forcedSuspect = suspectVal;
-        cur.forcedAttr = attrVal;
-        cur.tipPoem1 = tip1Val;
-        cur.tipPoem2 = tip2Val;
-        cur.tipPoem3 = tip3Val;
-        cur.poem = poemVal;
-
-        forceEnvelopeCategory(cur, "room", roomVal);
-        forceEnvelopeCategory(cur, "suspect", suspectVal);
-        forceEnvelopeCategory(cur, "attribute", attrVal);
-        return cur;
-      });
-
-      alert("✅ Alle geheime Sint-instellingen en gedichtjes zijn opgeslagen!");
-    });
-
-    document.getElementById("btn-next-tip-vip").addEventListener("click", async () => {
-      let newLvl = 0;
-      await runTransaction(gameRef, cur => {
-        if (!cur) return cur;
-        cur.vipHintsUnlocked = Math.min(3, (cur.vipHintsUnlocked || 0) + 1);
-        newLvl = cur.vipHintsUnlocked;
-        return cur;
-      });
-      alert(`💌 Tip-gedichtje ${newLvl}/3 is nu zichtbaar op haar telefoon!`);
-    });
-
-    document.getElementById("btn-boost-vip").addEventListener("click", async () => {
-      await update(gameRef, { vipHintsUnlocked: 3 });
-      alert("🚀 Alle 3 de tip-gedichtjes staan nu direct op haar telefoon!");
-    });
-
-    document.getElementById("btn-admin-start").addEventListener("click", async () => {
-      await runTransaction(gameRef, cur => {
-        if (!cur) return cur;
+        if (!cur || cur.status !== "LOBBY") return cur;
+        const firstActive = cur.seats.findIndex(s => s.playerName && !s.eliminated);
+        if (firstActive === -1) return cur;
+        cur.turnIndex = firstActive;
         cur.status = "PLAYING";
         cur.phase = "ROLL_OR_PASSAGE";
-        addLog(cur, "🔔 Het spel is gestart! De Actrice mag als eerste gooien.", "info");
+        const s = cur.seats[firstActive];
+        const roleName = ROLE_MAP[s.roleId].name;
+        addLog(cur, `🔔 Het onderzoek is begonnen! ${s.playerName || roleName} (${roleName}) mag als eerste gooien.`, "info");
         return cur;
       });
+    }
+
+    document.getElementById("btn-admin-start").addEventListener("click", async () => {
+      await startLobbyGame();
       document.getElementById("admin-modal").classList.add("hidden");
     });
 
     document.getElementById("btn-admin-newgame").addEventListener("click", async () => {
       if (!confirm("Weet je zeker dat je een compleet nieuw spel wilt schudden?")) return;
-      const fresh = createFreshGameObject({
-        vipName: gameState?.vipName ?? DEFAULT_VIP_NAME,
-        forcedRoom: gameState?.forcedRoom ?? DEFAULT_FORCED_ROOM,
-        forcedSuspect: gameState?.forcedSuspect ?? DEFAULT_FORCED_SUSPECT,
-        forcedAttr: gameState?.forcedAttr ?? DEFAULT_FORCED_ATTR,
-        tipPoem1: gameState?.tipPoem1 ?? DEFAULT_TIP_POEM_1,
-        tipPoem2: gameState?.tipPoem2 ?? DEFAULT_TIP_POEM_2,
-        tipPoem3: gameState?.tipPoem3 ?? DEFAULT_TIP_POEM_3,
-        poem: gameState?.poem ?? DEFAULT_POEM
-      });
+      const fresh = createFreshGameObject();
       await set(gameRef, fresh);
       localStorage.removeItem("cluedo_name");
       myPlayerName = "";
       mySeatIndex = null;
       shownWinModalGameId = null;
+      confettiActive = false;
+      lastActionBoxKey = "";
       if (clientMode === "player") clientMode = null;
       document.getElementById("admin-modal").classList.add("hidden");
       document.getElementById("win-poem-modal").classList.add("hidden");
@@ -2716,44 +2496,21 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       const room = document.getElementById("accuse-room").value;
       document.getElementById("accuse-modal").classList.add("hidden");
 
-      const mySeat = gameState?.seats?.[mySeatIndex];
-      const amVip = isVipSeat(mySeat, gameState);
-      const env = gameState?.secretEnvelope;
-
-      if (amVip && env && (suspect !== env.suspect || attribute !== env.attribute || room !== env.room)) {
-        await runTransaction(gameRef, cur => {
-          if (!cur) return cur;
-          cur.vipHintsUnlocked = Math.min(3, (cur.vipHintsUnlocked || 0) + 1);
-          return cur;
-        });
-        document.getElementById("private-modal-title").textContent = "🤫 Psst — lees de rijmpjes nog eens!";
-        document.getElementById("private-modal-body").innerHTML = `
-          <p>Die combinatie klopte nog niet helemaal, maar Kerstavond geeft zijn favoriete speurder <strong>een extra kans</strong>!</p>
-          <p style="color:#86efac; font-weight:700;">Je blijft gewoon in het spel — kijk goed naar de Sint-rijmpjes bovenaan je scherm!</p>
-        `;
-        document.getElementById("private-modal").classList.remove("hidden");
-        return;
-      }
-
       await runTransaction(gameRef, cur => {
         if (!cur || cur.status !== "PLAYING" || cur.turnIndex !== mySeatIndex) return cur;
         const seat = cur.seats[mySeatIndex];
         const roleName = ROLE_MAP[seat.roleId].name;
         const pName = seat.playerName || roleName;
         const cEnv = cur.secretEnvelope;
-        const seatIsVip = isVipSeat(seat, cur);
         const matchesEnvelope = (suspect === cEnv.suspect && attribute === cEnv.attribute && room === cEnv.room);
 
-        if (matchesEnvelope && (seatIsVip || !cur.vipName)) {
+        if (matchesEnvelope) {
           cur.status = "WON";
           cur.winner = mySeatIndex;
           addLog(cur, `🎉 ${pName} (${roleName}) beschuldigde JUIST en wint Kerstavond Cluedo!`, "win");
         } else {
           seat.eliminated = true;
-          const extraMsg = matchesEnvelope && cur.vipName
-            ? " (Sint had stiekem een geheim zegel op de envelop gezet!)"
-            : "";
-          addLog(cur, `💥 ${pName} (${roleName}) deed een foute beschuldiging en ligt uit het spel!${extraMsg}`, "fail");
+          addLog(cur, `💥 ${pName} (${roleName}) deed een foute beschuldiging en ligt uit het spel!`, "fail");
           const next = getNextActiveSeat(cur.seats, cur.turnIndex);
           if (next === -1) {
             cur.status = "LOST";
@@ -2762,6 +2519,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
             cur.turnIndex = next;
             cur.phase = "ROLL_OR_PASSAGE";
             cur.dice = null;
+            cur.stepsLeft = 0;
             cur.suggestion = null;
           }
         }
@@ -2785,48 +2543,59 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       const action = target.dataset.action;
 
       if (action === "start-game") {
-        await runTransaction(gameRef, cur => {
-          if (!cur || cur.status !== "LOBBY") return cur;
-          cur.status = "PLAYING";
-          cur.phase = "ROLL_OR_PASSAGE";
-          addLog(cur, "🔔 Het onderzoek is begonnen! De Actrice is als eerste aan zet.", "info");
-          return cur;
-        });
+        await startLobbyGame();
       }
       else if (action === "show-win-modal") {
-        openWinPoemModal();
+        openWinModal();
       }
       else if (action === "new-game") {
         if (!confirm("Nieuw spel starten en alle kaarten opnieuw verdelen?")) return;
         shownWinModalGameId = null;
+        confettiActive = false;
+        lastActionBoxKey = "";
+        localStorage.removeItem("cluedo_name");
         document.getElementById("win-poem-modal").classList.add("hidden");
-        const fresh = createFreshGameObject({
-          vipName: gameState?.vipName ?? DEFAULT_VIP_NAME,
-          forcedRoom: gameState?.forcedRoom ?? DEFAULT_FORCED_ROOM,
-          forcedSuspect: gameState?.forcedSuspect ?? DEFAULT_FORCED_SUSPECT,
-          forcedAttr: gameState?.forcedAttr ?? DEFAULT_FORCED_ATTR,
-          tipPoem1: gameState?.tipPoem1 ?? DEFAULT_TIP_POEM_1,
-          tipPoem2: gameState?.tipPoem2 ?? DEFAULT_TIP_POEM_2,
-          tipPoem3: gameState?.tipPoem3 ?? DEFAULT_TIP_POEM_3,
-          poem: gameState?.poem ?? DEFAULT_POEM
-        });
+        const fresh = createFreshGameObject();
         await set(gameRef, fresh);
       }
       else if (action === "kick-seat") {
         const sIdx = Number(target.dataset.seat);
+        const targetSeat = gameState.seats[sIdx];
+        if (!targetSeat?.playerName) return;
+        if (!confirm(`Weet je zeker dat je de plek van ${targetSeat.playerName} (${ROLE_MAP[targetSeat.roleId].name}) wilt vrijgeven?`)) return;
+
         await runTransaction(gameRef, cur => {
           if (!cur) return cur;
+          const oldName = cur.seats[sIdx].playerName;
           cur.seats[sIdx].playerName = "";
+          if (oldName) {
+            addLog(cur, `🔓 De plek van ${oldName} (${ROLE_MAP[cur.seats[sIdx].roleId].name}) is vrijgegeven.`, "info");
+          }
+          if (cur.status === "PLAYING") {
+            if (cur.turnIndex === sIdx) {
+              const next = getNextActiveSeat(cur.seats, sIdx);
+              if (next === -1) {
+                cur.status = "LOST";
+                addLog(cur, "😱 Geen actieve spelers meer over!", "fail");
+              } else {
+                cur.turnIndex = next;
+                cur.phase = "ROLL_OR_PASSAGE";
+                cur.dice = null;
+                cur.stepsLeft = 0;
+                cur.suggestion = null;
+              }
+            } else if (cur.phase === "REFUTING" && cur.suggestion?.checkingSeatIndex === sIdx) {
+              autoResolveUnclaimedRefuters(cur);
+            }
+          }
           return cur;
         });
       }
       else if (action === "roll-dice") {
-        const mySeat = gameState.seats[mySeatIndex];
-        const amVip = isVipSeat(mySeat, gameState);
-        const [d1, d2] = rollDiceSmart(mySeat, gameState.seats, amVip);
+        const [d1, d2] = rollFairDice();
 
         await runTransaction(gameRef, cur => {
-          if (!cur || cur.turnIndex !== mySeatIndex || cur.phase !== "ROLL_OR_PASSAGE") return cur;
+          if (!cur || cur.status !== "PLAYING" || cur.turnIndex !== mySeatIndex || cur.phase !== "ROLL_OR_PASSAGE") return cur;
           cur.dice = [d1, d2];
           cur.stepsLeft = d1 + d2;
           cur.phase = "MOVE";
@@ -2838,7 +2607,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       }
       else if (action === "use-passage") {
         await runTransaction(gameRef, cur => {
-          if (!cur || cur.turnIndex !== mySeatIndex || cur.phase !== "ROLL_OR_PASSAGE") return cur;
+          if (!cur || cur.status !== "PLAYING" || cur.turnIndex !== mySeatIndex || cur.phase !== "ROLL_OR_PASSAGE") return cur;
           const s = cur.seats[mySeatIndex];
           const fromRoom = ROOM_MAP[s.roomId];
           if (!fromRoom || !fromRoom.passageTo) return cur;
@@ -2858,7 +2627,8 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       }
       else if (action === "stay-suggest") {
         await runTransaction(gameRef, cur => {
-          if (!cur || cur.turnIndex !== mySeatIndex || cur.phase !== "ROLL_OR_PASSAGE") return cur;
+          if (!cur || cur.status !== "PLAYING" || cur.turnIndex !== mySeatIndex || cur.phase !== "ROLL_OR_PASSAGE") return cur;
+          if (!cur.seats[mySeatIndex].wasPulledToRoom || !cur.seats[mySeatIndex].roomId) return cur;
           cur.seats[mySeatIndex].wasPulledToRoom = false;
           cur.phase = "SUGGEST_OR_END";
           return cur;
@@ -2867,7 +2637,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       else if (action === "move-room") {
         const roomId = target.dataset.room;
         await runTransaction(gameRef, cur => {
-          if (!cur || cur.turnIndex !== mySeatIndex || cur.phase !== "MOVE") return cur;
+          if (!cur || cur.status !== "PLAYING" || cur.turnIndex !== mySeatIndex || cur.phase !== "MOVE") return cur;
           const s = cur.seats[mySeatIndex];
           const reach = computeReachable(s, cur.stepsLeft, cur.seats);
           const path = reach.reachableRooms[roomId];
@@ -2886,7 +2656,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         const tx = Number(target.dataset.x);
         const ty = Number(target.dataset.y);
         await runTransaction(gameRef, cur => {
-          if (!cur || cur.turnIndex !== mySeatIndex || cur.phase !== "MOVE") return cur;
+          if (!cur || cur.status !== "PLAYING" || cur.turnIndex !== mySeatIndex || cur.phase !== "MOVE") return cur;
           const s = cur.seats[mySeatIndex];
           const reach = computeReachable(s, cur.stepsLeft, cur.seats);
           const path = reach.reachableHalls[`${tx},${ty}`];
@@ -2905,10 +2675,11 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         const attributeId = document.getElementById("suggest-attribute").value;
 
         await runTransaction(gameRef, cur => {
-          if (!cur || cur.turnIndex !== mySeatIndex || cur.phase !== "SUGGEST_OR_END") return cur;
+          if (!cur || cur.status !== "PLAYING" || cur.turnIndex !== mySeatIndex || cur.phase !== "SUGGEST_OR_END") return cur;
           const s = cur.seats[mySeatIndex];
           const roomId = s.roomId;
           const rm = ROOM_MAP[roomId];
+          if (!rm) return cur;
 
           const targetSeat = cur.seats.find(st => st.roleId === suspectId);
           if (targetSeat && targetSeat.roomId !== roomId) {
@@ -2921,6 +2692,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
           cur.attributeLocations[attributeId] = roomId;
 
           cur.suggestion = {
+            id: Date.now() + Math.random(),
             bySeatIndex: mySeatIndex,
             suspectId,
             attributeId,
@@ -2933,17 +2705,13 @@ Doe snel een beschuldiging en maak jezelf blij!`;
           cur.phase = "REFUTING";
           addLog(cur, `🗣️ ${s.playerName || ROLE_MAP[s.roleId].name} vermoedt: ${ROLE_MAP[suspectId].name} in ${rm.name} met ${CARD_MAP[attributeId].name}!`, "suggest");
 
-          if (isVipSeat(s, cur)) {
-            cur.vipHintsUnlocked = Math.min(3, (cur.vipHintsUnlocked || 0) + 1);
-          }
-
           autoResolveUnclaimedRefuters(cur);
           return cur;
         });
       }
       else if (action === "pass-refute") {
         await runTransaction(gameRef, cur => {
-          if (!cur || cur.phase !== "REFUTING" || cur.suggestion?.checkingSeatIndex !== mySeatIndex) return cur;
+          if (!cur || cur.status !== "PLAYING" || cur.phase !== "REFUTING" || cur.suggestion?.checkingSeatIndex !== mySeatIndex) return cur;
           const s = cur.seats[mySeatIndex];
           cur.suggestion.passedSeats = [...(cur.suggestion.passedSeats || []), mySeatIndex];
           cur.suggestion.checkingSeatIndex = (mySeatIndex + 1) % 7;
@@ -2955,7 +2723,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       else if (action === "reveal-card") {
         const cardId = target.dataset.card;
         await runTransaction(gameRef, cur => {
-          if (!cur || cur.phase !== "REFUTING" || cur.suggestion?.checkingSeatIndex !== mySeatIndex) return cur;
+          if (!cur || cur.status !== "PLAYING" || cur.phase !== "REFUTING" || cur.suggestion?.checkingSeatIndex !== mySeatIndex) return cur;
           const s = cur.seats[mySeatIndex];
           if (!s.cards.includes(cardId)) return cur;
           cur.suggestion.revealedBySeatIndex = mySeatIndex;
@@ -2968,11 +2736,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       }
       else if (action === "end-turn") {
         await runTransaction(gameRef, cur => {
-          if (!cur || cur.turnIndex !== mySeatIndex) return cur;
-          const s = cur.seats[mySeatIndex];
-          if (isVipSeat(s, cur) && cur.phase !== "END_OR_ACCUSE") {
-            cur.vipHintsUnlocked = Math.min(3, (cur.vipHintsUnlocked || 0) + 1);
-          }
+          if (!cur || cur.status !== "PLAYING" || cur.turnIndex !== mySeatIndex) return cur;
           const next = getNextActiveSeat(cur.seats, cur.turnIndex);
           cur.turnIndex = next === -1 ? 0 : next;
           cur.phase = "ROLL_OR_PASSAGE";
@@ -2986,17 +2750,10 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         document.getElementById("accuse-suspect").innerHTML = ROLES.map(r => `<option value="${r.id}">${r.emoji} ${r.name}</option>`).join("");
         document.getElementById("accuse-attribute").innerHTML = ATTRIBUTES.map(a => `<option value="${a.id}">${a.emoji} ${a.name}</option>`).join("");
         document.getElementById("accuse-room").innerHTML = ROOMS.map(rm => `<option value="${rm.id}">${rm.emoji} ${rm.name}</option>`).join("");
-
-        const mySeat = gameState.seats[mySeatIndex];
-        const desc = document.getElementById("accuse-modal-desc");
-        if (isVipSeat(mySeat, gameState) && (gameState.vipHintsUnlocked || 0) >= 1) {
-          desc.innerHTML = `<span style="color:#fde68a;">✨ Tip: kijk nog even naar jouw geheime Sint-rijmpjes voordat je de envelop opent!</span>`;
-        } else {
-          desc.textContent = "Weet je 100% zeker wat er in de Kerstavond-envelop zit? Let op: als je fout zit, lig je uit het spel (je blijft wel kaarten laten zien)!";
-        }
         document.getElementById("accuse-modal").classList.remove("hidden");
       }
       else if (action === "toggle-note") {
+        if (clientMode !== "player" || mySeatIndex === null || !gameState) return;
         const cid = target.dataset.card;
         const order = ["", "no", "maybe", "yes"];
         const curMark = (allNotes?.[gameState.gameId]?.[mySeatIndex]?.[cid]) || "";
@@ -3014,6 +2771,10 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         return;
       }
 
+      if (myPlayerName) {
+        document.getElementById("player-name-input").value = myPlayerName;
+      }
+
       onValue(notesRef, snap => {
         allNotes = snap.val() || {};
         renderNotesOnly();
@@ -3022,6 +2783,19 @@ Doe snel een beschuldiging en maak jezelf blij!`;
       onValue(gameRef, snap => {
         const data = snap.val();
         if (!data) return;
+
+        if (lastKnownGameId && lastKnownGameId !== data.gameId) {
+          confettiActive = false;
+          animOverrides = {};
+          lastAnimatedMoveId = null;
+          lastShownRevealKey = null;
+          lastActionBoxKey = "";
+          shownWinModalGameId = null;
+          document.getElementById("accuse-modal").classList.add("hidden");
+          document.getElementById("private-modal").classList.add("hidden");
+          document.getElementById("win-poem-modal").classList.add("hidden");
+        }
+        lastKnownGameId = data.gameId;
         gameState = data;
 
         if (clientMode === "player" && myPlayerName) {
