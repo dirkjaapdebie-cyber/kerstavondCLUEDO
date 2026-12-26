@@ -732,8 +732,8 @@
   <canvas id="confetti-canvas" class="hidden"></canvas>
 
   <div id="login-screen">
-    <div class="hero-badge">🎁 Kerstavond Surprise Editie — 7 Spelers</div>
-    <h1 id="login-title" style="margin: 6px 0; color: var(--gold-light); user-select: none;">🔍 Kerstavond Cluedo</h1>
+    <div class="hero-badge">🎁 Sinterklaas Surprise Editie — 7 Spelers</div>
+    <h1 id="login-title" style="margin: 6px 0; color: var(--gold-light); user-select: none;">🔍 Sinterklaas Cluedo</h1>
     <p class="small-muted" style="font-size:0.95rem;">
       Op Hilverbeek 14 in Ede is een moord gepleegd!! Elk van de 7 gasten krijgt een eigen beroep, geheime kaarten en een digitaal detectiveblad. Houd jouw geheime kaarten ook echt geheim. Doorzoek de kamers van de Hilverbeek en vind uit: Wie is de moordenaar? Waar is de moord gepleegd? En waarmee is de moord gepleegd?
     </p>
@@ -770,7 +770,7 @@
   <div id="app-screen" class="hidden">
     <header class="topbar">
       <div class="topbar-left">
-        <strong id="app-title" style="color:var(--gold-light); user-select: none;">🔍 Kerstavond Cluedo</strong>
+        <strong id="app-title" style="color:var(--gold-light); user-select: none;">🔍 Sinterklaas Cluedo</strong>
         <span id="header-identity" class="role-pill"></span>
       </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -869,7 +869,7 @@
       <div id="tv-yt-player-wrap" class="tv-yt-player-wrap hidden">
         <iframe id="tv-yt-iframe"
                 src=""
-                title="YouTube Kerstavond Groot Scherm"
+                title="YouTube Sinterklaas Groot Scherm"
                 frameborder="0"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
@@ -930,7 +930,7 @@
             <textarea id="admin-tip3-input" class="modal-input" rows="3"></textarea>
 
             <label class="small-muted" style="color:var(--gold-light); font-weight:700;">📜 Eindgedicht (verschijnt in het confettischerm):</label>
-            <textarea id="admin-poem-input" class="modal-input" rows="4" placeholder="Plak of typ hier jouw Kerstavondgedicht..."></textarea>
+            <textarea id="admin-poem-input" class="modal-input" rows="4" placeholder="Plak of typ hier jouw Sinterklaasgedicht..."></textarea>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
               <button id="btn-save-sint" class="btn-gold" style="flex:1;">💾 Opslaan</button>
@@ -949,7 +949,7 @@
     <div class="modal-card">
       <h3 style="margin:0 0 6px; color:var(--gold-light);">⚖️ Officiële Beschuldiging</h3>
       <p id="accuse-modal-desc" class="small-muted" style="margin:0 0 12px;">
-        Weet je 100% zeker wat er in de Kerstavond-envelop zit? Let op: als je fout zit, lig je uit het spel (je blijft wel kaarten laten zien)!
+        Weet je 100% zeker wat er in de Sinterklaas-envelop zit? Let op: als je fout zit, lig je uit het spel (je blijft wel kaarten laten zien)!
       </p>
       <div class="form-grid">
         <div>
@@ -988,7 +988,7 @@
       <div id="win-modal-gift-spot" class="gift-spot-banner"></div>
       <div id="win-modal-cards" class="cards-grid" style="margin-top:10px;"></div>
       <div id="win-modal-poem-wrap" class="hidden">
-        <div style="margin-top:14px; font-weight:800; color:var(--gold-light);">📜 Gedicht van Kerstavond</div>
+        <div style="margin-top:14px; font-weight:800; color:var(--gold-light);">📜 Gedicht van Sinterklaas</div>
         <div id="win-modal-poem" class="poem-scroll"></div>
       </div>
       <button id="btn-close-win-modal" class="btn-gold" style="margin-top:16px; width:100%;">Sluiten</button>
@@ -1002,10 +1002,10 @@
 
     const firebaseConfig = {
       apiKey: "AIzaSyAHpzoRnkh6OPysUptwoxBDziwqgRUzzOk",
-      authDomain: "Kerstavondavond.firebaseapp.com",
-      databaseURL: "https://Kerstavondavond-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "Kerstavondavond",
-      storageBucket: "Kerstavondavond.firebasestorage.app",
+      authDomain: "sinterklaasavond.firebaseapp.com",
+      databaseURL: "https://sinterklaasavond-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "sinterklaasavond",
+      storageBucket: "sinterklaasavond.firebasestorage.app",
       messagingSenderId: "154605798802",
       appId: "1:154605798802:web:a319ebd7e2f70e9587ed4b",
       measurementId: "G-57K33ZLJB8"
@@ -1466,7 +1466,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         logs: [{
           id: 1,
           type: "info",
-          text: "Nieuw Kerstavond Cluedo-spel aangemaakt! Alle 7 spelers kunnen nu inloggen met hun naam."
+          text: "Nieuw Sinterklaas Cluedo-spel aangemaakt! Alle 7 spelers kunnen nu inloggen met hun naam."
         }]
       };
     }
@@ -1804,7 +1804,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
           📍 Het slachtoffer ligt in: ${roomCard.emoji} ${esc(roomCard.name)}!
         </div>
         <div class="small-muted" style="color:#fde68a; margin-top:4px;">
-          🎁 Zoek snel in deze ruimte — daar ligt jouw Kerstavondcadeau verstopt!
+          🎁 Zoek snel in deze ruimte — daar ligt jouw Sinterklaascadeau verstopt!
         </div>
       `;
 
@@ -2728,7 +2728,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         });
         document.getElementById("private-modal-title").textContent = "🤫 Psst — lees de rijmpjes nog eens!";
         document.getElementById("private-modal-body").innerHTML = `
-          <p>Die combinatie klopte nog niet helemaal, maar Kerstavond geeft zijn favoriete speurder <strong>een extra kans</strong>!</p>
+          <p>Die combinatie klopte nog niet helemaal, maar Sinterklaas geeft zijn favoriete speurder <strong>een extra kans</strong>!</p>
           <p style="color:#86efac; font-weight:700;">Je blijft gewoon in het spel — kijk goed naar de Sint-rijmpjes bovenaan je scherm!</p>
         `;
         document.getElementById("private-modal").classList.remove("hidden");
@@ -2747,7 +2747,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         if (matchesEnvelope && (seatIsVip || !cur.vipName)) {
           cur.status = "WON";
           cur.winner = mySeatIndex;
-          addLog(cur, `🎉 ${pName} (${roleName}) beschuldigde JUIST en wint Kerstavond Cluedo!`, "win");
+          addLog(cur, `🎉 ${pName} (${roleName}) beschuldigde JUIST en wint Sinterklaas Cluedo!`, "win");
         } else {
           seat.eliminated = true;
           const extraMsg = matchesEnvelope && cur.vipName
@@ -2992,7 +2992,7 @@ Doe snel een beschuldiging en maak jezelf blij!`;
         if (isVipSeat(mySeat, gameState) && (gameState.vipHintsUnlocked || 0) >= 1) {
           desc.innerHTML = `<span style="color:#fde68a;">✨ Tip: kijk nog even naar jouw geheime Sint-rijmpjes voordat je de envelop opent!</span>`;
         } else {
-          desc.textContent = "Weet je 100% zeker wat er in de Kerstavond-envelop zit? Let op: als je fout zit, lig je uit het spel (je blijft wel kaarten laten zien)!";
+          desc.textContent = "Weet je 100% zeker wat er in de Sinterklaas-envelop zit? Let op: als je fout zit, lig je uit het spel (je blijft wel kaarten laten zien)!";
         }
         document.getElementById("accuse-modal").classList.remove("hidden");
       }
